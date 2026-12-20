@@ -1,6 +1,8 @@
+import { comparison } from './examples.js'
 import { explain } from './guide.js'
 const get = id => document.getElementById(id)
 const revision = '553a99e7312cd06bd8a5eda5e1bf7e9671b87eef'
+const repo = 'https://github.com/Kurult-ai/worlds-gen9/blob/' + revision + '/'
 const pretty = data => JSON.stringify(data, null, 2)
 
 async function loadManifest() {
@@ -30,11 +32,21 @@ async function loadManifest() {
     get('task').textContent = guide.task
     get('situation').textContent = guide.context || ''
     get('contract').textContent = guide.contract || ''
+    const example = comparison(matches[index])
+    for (const name of ['goodReason', 'badReason', 'rule']) {
+      get(name).textContent = example[name]
+    }
+    for (const key of ['good', 'bad']) {
+      const summary = example[key + 'Summary']
+      get(key).textContent = summary || example[key]
+      get(key + '-json').textContent = summary ? example[key] : ''
+    }
+    get('check-source').href = repo + example.source
     get('payload').textContent = content
     get('metadata').textContent = pretty(meta)
     const link = get('origin')
     link.textContent = meta.source + ' ↗'
-    link.href = 'https://github.com/Kurult-ai/worlds-gen9/blob/' + revision + '/' +
+    link.href = repo +
       meta.source + (meta.line ? '#L' + meta.line : '')
   }
   function filter() {

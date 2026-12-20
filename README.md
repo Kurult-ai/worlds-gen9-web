@@ -53,6 +53,8 @@ The static build goes to `dist/`. The Cloudflare configuration points at this di
 
 [Reading guides](src/guide.js) explain each entry for visitors. They are editorial notes, separate from the model inputs and their hashes. Daily options and costs follow the engine’s [runner](https://github.com/Kurult-ai/worlds-gen9/blob/553a99e7312cd06bd8a5eda5e1bf7e9671b87eef/app/generation9/runner.py). When changing the export, check the guides against the IDs and roles in the new version.
 
+[Example responses](src/examples.js) compare two possible actions for each entry. The six diagnostics link to the examiner’s state and timing criteria. The other examples distinguish protocol validation, observed effects and human interpretation. They are editorial examples and do not run the simulator or report entrant scores.
+
 To update the data, follow the [engine instructions](https://github.com/Kurult-ai/worlds-gen9#inspect-the-prompts), copy the verified prompts.json into public/, and update the source revision in src/prompts.js. Review the fixture counts, then rebuild and test. Search runs locally. The daily messages represent one synthetic month and the manifest includes controls and dialogue alongside model inputs.
 
 ## License

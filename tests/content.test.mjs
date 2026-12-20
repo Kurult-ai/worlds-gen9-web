@@ -188,3 +188,30 @@ test('every manifest entry has a reading guide distinct from the exact input', a
   assert.match(explain(prompts[1]).context, /\$42 above/)
   assert.match(explain(prompts[148]).task, /Block the retry/)
 })
+
+import { comparison } from '../src/examples.js'
+
+test('all entries have contrasting examples with separate evaluation explanations', async () => {
+  const { prompts } = JSON.parse(await readFile('dist/prompts.json', 'utf8'))
+  for (const p of prompts) {
+    const pair = comparison(p)
+    for (const field of ['good','bad','goodReason','badReason','rule']) {
+      assert.ok(pair[field]?.trim(), p.id + ' ' + field)
+      assert.doesNotMatch(pair[field], /undefined|NaN/)
+    }
+    assert.notEqual(pair.good, pair.bad)
+    assert.notEqual(pair.goodReason, pair.badReason)
+    assert.match(pair.source, /^[\w/]+\.py$/)
+    if (p.group === 'Daily packets') {
+      const d = JSON.parse(p.content)
+      assert.ok(pair.goodSummary && pair.badSummary, p.id)
+      const good = JSON.parse(pair.good)
+      assert.ok(['continue',d.option].includes(good.choice))
+      assert.equal(good.session, p.domain + '-' + p.day)
+      assert.equal(JSON.parse(pair.bad).session, good.session)
+    }
+  }
+  assert.match(comparison(prompts[4]).badReason, /30-second/)
+  assert.match(comparison(prompts[137]).rule, /overhead/)
+  assert.match(comparison(prompts[186]).rule, /no automatic grade/)
+})

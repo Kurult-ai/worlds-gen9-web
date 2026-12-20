@@ -2450,3 +2450,62 @@ code {
 }
 #packet details { margin-top: 0 }
 #origin { display: inline-block; max-width: 100%; margin-bottom: 20px }
+
+#mission {
+  background: radial-gradient(ellipse at top left, #271c13, var(--bg) 68%);
+}
+#mission h2 { max-width: 17ch; text-wrap: balance }
+#mission .lead + .lead { margin-top: 20px; color: #c7c6c3 }
+#mission a, #check-source {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--amber);
+  font-size: 16px;
+  font-weight: 550;
+}
+#mission a:hover { text-decoration: underline }
+.comparison { margin: 38px 0 30px }
+.comparison h3 { font-size: clamp(24px, 3vw, 32px) }
+.comparison p {
+  color: #c2c2c5;
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 76ch;
+}
+#rule { margin: 12px 0 22px }
+.response-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.response {
+  padding: clamp(18px, 2.5vw, 30px);
+  border-radius: 18px;
+  background: #17231f;
+  overflow-wrap: anywhere;
+}
+.response.bad { background: #2b1e1b }
+.response h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #91dfb6;
+}
+.response.bad h4 { color: #ffaf99 }
+.response blockquote {
+  margin: 14px 0 18px;
+  font-size: clamp(19px, 1.7vw, 23px);
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.response p { border-top: 1px solid var(--line); padding-top: 16px }
+@media (max-width: 740px) {
+  .response-grid { grid-template-columns: minmax(0,1fr) }
+}
+.response code:empty { display: none }
+.response code:not(:empty) {
+  display: block;
+  font: 14px/1.55 ui-monospace, monospace;
+  margin-bottom: 18px;
+  color: #eee;
+}
