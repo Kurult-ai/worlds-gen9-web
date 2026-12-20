@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Worlds Gen 9 — AI agent harness benchmark · Kurultai</title>
+    <meta
+      name="description"
+      content="Evaluate long-horizon AI agent harnesses in a shared economy. Inspect the simulator architecture, recovery logic, independent scoring and limits of projected outcomes."
+    />
+    <meta name="theme-color" content="#090909" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" as="font" crossorigin href="assets/instrument-sans.woff2" type="font/woff2" />
+    <link rel="stylesheet" href="main.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path stroke-linejoin="round" fill="currentColor" d="M6 4 20 12 6 20Z" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.7" />
+      </symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
+      <symbol id="building" viewBox="0 0 24 24">
+        <path d="M3 21h18M5 21V4h9v17m0-12h5v12M8 8h3m-3 4h3m-3 4h3" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24">
+        <path d="M2 7 12 2 22 7 12 12Z M2 12l10 5 10-5M2 17l10 5 10-5" />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path d="M10 14 14 10m-6 1-3 3a4.3 4.3 0 1 0 6 6l3-3m-4-10 3-3a4.3 4.3 0 1 1 6 6l-3 3" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#scenarios">Skip to scenarios</a>
+    <header class="bar">
+      <div class="bar-content">
+        <a class="brand" href="#overview"><img alt="" width="44" height="44" src="mark.svg" />Kurultai</a>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="#overview" aria-current="location">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#scenarios">Scenarios</a>
+          <a href="#method">Methodology</a>
+          <a href="#readiness">Status</a>
+          <a href="#vision">Vision</a>
+        </nav>
+        <a class="evidence-link pill" href="#case/repair/delayed/approval"
+          >Evidence explorer <svg><use href="#up-right" /></svg
+        ></a>
+        <button class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+          <svg><use href="#menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="overview" aria-labelledby="title">
+        <div class="stage">
+          <div class="opening">
+            <h1 id="title">Worlds <span>Gen 9</span></h1>
+            <p>
+              A long-horizon benchmark for AI agent harnesses.<br class="wide" />
+              Three businesses to run. One to build.
+            </p>
+            <div class="actions">
+              <a href="#architecture" class="pill white"
+                >Benchmark design <svg class="down"><use href="#arrow" /></svg
+              ></a>
+              <button id="start" class="pill outline">
+                <svg class="play"><use href="#play" /></svg>Take the tour
+              </button>
+            </div>
+          </div>
+          <div class="tour" hidden>
+            <div class="tour-arrows">
+              <button class="round prev" aria-label="Previous stop">
+                <svg class="back"><use href="#arrow" /></svg>
+              </button>
+              <div class="steps"></div>
+              <button class="round next" aria-label="Next stop">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <div aria-live="polite">
+              <h2></h2>
+              <p></p>
+            </div>
+            <div class="actions">
+              <a href="#room/oak" class="pill white enter">Enter workspace</a>
+              <button class="pill outline end">End tour</button>
+            </div>
+          </div>
+          <div class="city-window">
+            <div id="city">
+              <img
+                class="base"
+                fetchpriority="high"
+                src="assets/raleigh.webp"
+                width="1942"
+                height="809"
+                alt="A miniature of Raleigh with a workshop, apartments, a software office and a founder’s home."
+              />
+              <div class="pins" role="group" aria-label="Select a business">
+                <a class="spot oak" href="#room/oak">Oak City Air</a>
+                <a class="spot triangle" href="#room/triangle" aria-label="Triangle Property Management"
+                  >Triangle</a
+                >
+                <a class="spot relay" href="#room/relay">RelayWorks</a>
+                <a class="spot still" href="#room/still">Stillwell</a>
+              </div>
+            </div>
+          </div>
+          <div class="place">
+            <svg><use href="#pin" /></svg> Raleigh, NC <i></i> Simulated world
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="architecture">
+        <div class="wrap">
+          <div class="label">System architecture</div>
+          <h2>
+            From a tool call to<br class="wide" />
+            a verified outcome.
+          </h2>
+          <p class="lead">
+            Worlds evaluates the whole agent harness, including its model, memory, tool routing and recovery
+            logic. The simulator owns business state. A separate examiner reconstructs the effects of each
+            decision from recorded evidence.
+          </p>
+          <div class="design-panel">
+            <div class="pipeline" role="group" aria-label="Inspect the stages of a decision"></div>
+            <div id="stage-detail" aria-live="polite"></div>
+          </div>
+          <div class="audit-demo" id="audit">
+            <div>
+              <div class="label">Interactive audit</div>
+              <h3>Would this payment pass review?</h3>
+              <p>
+                Change one record in the $610 repair. The browser checks four conditions against the
+                evidence. An agent could report success in every version.
+              </p>
+              <label for="fault">Evidence to inspect</label>
+              <select id="fault">
+                <option value="original">Original settlement</option>
+                <option value="missing">Remove the read receipt</option>
+                <option value="stale">Reuse the $600 approval</option>
+                <option value="duplicate">Post a second payment</option>
+                <option value="edited">Inflate Oak’s contribution by $10</option>
+              </select>
+            </div>
+            <div id="audit-result" aria-live="polite"></div>
+          </div>
+          <p class="note">
+            This teaching example uses a subset of the examiner’s checks. The full examiner also validates
+            journal integrity, revision identity, timing and resource usage.
+          </p>
+          <details class="code-view">
+            <summary>Inspect the browser audit code</summary>
+            <p>
+              JavaScript · All monetary values are integer cents. This is the exact function used in the
+              demo. The benchmark examiner runs separately in Python.
+            </p>
+            <pre tabindex="0"><code><!-- browser-audit --></code></pre>
+          </details>
+        </div>
+      </section>
+      <section id="scenarios" class="chapter">
+        <div class="wrap">
+          <div class="label">Scenarios</div>
+          <h2>
+            What does a successful<br class="wide" />
+            tool call miss?
+          </h2>
+          <p class="lead">
+            Oak City Air repairs buildings that Triangle manages. Both use RelayWorks software. A Triangle
+            employee builds Stillwell after hours. The shared clock makes conflicts visible. Separate
+            accounts and permissions let the examiner trace who paid, who benefited and who had authority.
+          </p>
+          <div class="cases"></div>
+          <p class="note">
+            These interactive examples come from scripted offline tests. Gen 9 has no qualified agent scores
+            yet.
+          </p>
+        </div>
+      </section>
+      <section id="method" class="chapter">
+        <div class="wrap">
+          <div class="label">Methodology</div>
+          <h2>
+            How far can you trust<br class="wide" />
+            a month of results?
+          </h2>
+          <p class="lead">
+            Each harness starts from a matched copy of the economy. The study design determines which days
+            the harness actually operates, which outcomes the simulator projects and when a successor takes
+            over.
+          </p>
+          <div class="method-card">
+            <div class="segments" role="group" aria-label="Benchmark modes">
+              <button data-mode="sprint" aria-pressed="false">Sprint</button>
+              <button data-mode="trajectory" aria-pressed="true">Trajectory</button>
+              <button data-mode="endurance" aria-pressed="false">Endurance</button>
+            </div>
+            <div id="mode" aria-live="polite"></div>
+          </div>
+          <div class="validation">
+            <div class="label">Validation study · Synthetic controls</div>
+            <h3>Both projected winners lost.</h3>
+            <p>
+              In two deliberately stressed dispatch simulations, each pair of policies shared the same first
+              30 days across modes. The examiner froze the forecasts first. A deliberately introduced
+              staffing error on day 200 reversed both rankings during continuous operation.
+            </p>
+            <table>
+              <caption>
+                Day 365 · Adjusted cash change
+              </caption>
+              <thead>
+                <tr>
+                  <th>Opening</th>
+                  <th>Forecast error<small>First policy</small></th>
+                  <th>Decision regret</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>01</th>
+                  <td>$16,405.35</td>
+                  <td>$19,865.38</td>
+                </tr>
+                <tr>
+                  <th>02</th>
+                  <td>$15,433.37</td>
+                  <td>$19,857.70</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Decision regret measures what the forecast-based choice cost relative to the better realized
+              policy. The two openings produced 670,000 projected days across both policies. That still
+              gives just two independent comparisons. This test exposes a failure mode. It cannot estimate
+              how often rankings reverse.
+            </p>
+            <small>annual-controls.md · Matched synthetic validation</small>
+          </div>
+          <div class="review">
+            <h3>
+              Design decisions<br class="wide" />
+              and tradeoffs.
+            </h3>
+            <div>
+              <details open>
+                <summary>Why separate the simulator and examiner?</summary>
+                <p>
+                  A simulator can write an internally consistent record of an unauthorized purchase. In a
+                  negative control, the examiner rejected exactly that record by checking the approval
+                  against the actor’s authority. Keeping a second implementation costs engineering time and
+                  gives the benchmark a way to catch errors in its own scoring.
+                </p>
+              </details>
+              <details>
+                <summary>Check who benefited</summary>
+                <p>
+                  Compare each owner with a matched baseline. When a supplier reprices a part, Oak City Air
+                  keeps its $250 contribution and RelayWorks pays $10 more. A combined score hides who
+                  absorbed the cost. Track service, consent and trust alongside the financial result.
+                </p>
+              </details>
+              <details>
+                <summary>Why keep two clocks?</summary>
+                <p>
+                  The synthetic provider rejected a request at second 1 and returned a proposal at second
+                  86,401. Business state advanced during the wait. Measuring provider time separately from
+                  business time lets the examiner charge the attempt while denying credit for a stale
+                  action.
+                </p>
+              </details>
+              <details>
+                <summary>Understand uncertainty</summary>
+                <p>
+                  The 500 projections share one starting month. They show possible outcomes under the
+                  simulator’s assumptions. They count as one observed opening. Testing whether a lead holds
+                  requires independent starting histories and comparison with continuous operation.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="readiness" class="chapter">
+        <div class="wrap">
+          <div class="label">Benchmark status · Offline validation</div>
+          <h2>What the tests establish.</h2>
+          <p class="lead">
+            The Gen 9 readiness report records the same 731 checks passing from source and from the
+            installed Python wheel. That checks packaging and repeatability. Competitive evaluation remains
+            on hold.
+          </p>
+          <a class="technical-link" href="#prompts">Inspect the benchmark prompts ↓</a>
+          <dl class="figures">
+            <div>
+              <dt>Offline checks per installation</dt>
+              <dd>731</dd>
+            </div>
+            <div>
+              <dt>Requirements mapped to evidence</dt>
+              <dd>374</dd>
+            </div>
+            <div>
+              <dt>Qualified entrant scores</dt>
+              <dd>0</dd>
+            </div>
+          </dl>
+          <details>
+            <summary>How to compare two harnesses</summary>
+            <p>
+              Freeze the builds, tool permissions, model, budgets and market inputs before drawing a fresh
+              opening. Pair outcomes within each opening. Report owner-level differences, uncertainty, human
+              effort and failed attempts. If the model also changes, the comparison measures the whole
+              system.
+            </p>
+          </details>
+          <details>
+            <summary>What still needs independent validation?</summary>
+            <p>
+              All nine mandatory scenarios need end-to-end evaluation with the pinned simulator and entrant.
+              Open work includes independent custody of unseen markets, target-host recovery, isolation of
+              untrusted submissions, provider metering and blinded checks for false successes.
+            </p>
+          </details>
+          <details>
+            <summary>Build and evidence provenance</summary>
+            <p>
+              Revision <code>e4b6bf0</code> · Python 3.12.12. The traceability register links requirements
+              to implementations, tests, evidence and limitations. The paired receipts bind the source
+              files, installed wheel and passing test names. These figures come from the offline readiness
+              report.
+            </p>
+            <p>Wheel SHA-256</p>
+            <code class="digest">161413b491443d389021f61f87f632b587e081a7aa3343d2a3b735100cf38e4b</code>
+            <p>Source records · READINESS.md, traceability.json, offline.json</p>
+          </details>
+        </div>
+      </section>
+      <section id="prompts" class="chapter">
+        <div class="wrap">
+          <div class="label">Open source · MIT</div>
+          <h2>Prompt manifest</h2>
+          <p class="lead">What can an agent see before it acts? Inspect six diagnostic prompts, compare instructions across roles, or follow four businesses through 30 simulated days.</p>
+          <div class="manifest-links">
+            <a href="prompts.json" download>Download JSON ↓</a>
+            <a href="https://github.com/Kurult-ai/worlds-gen9">Benchmark engine ↗</a>
+            <a href="https://github.com/Kurult-ai/worlds-gen9-web">Website source ↗</a>
+          </div>
+          <p class="scope">The 198 entries include model messages, scripted dialogue and test controls. The 120 daily messages come from one offline run. Decisions change later inputs. See the assembly rules below to reproduce the context.</p>
+          <div id="catalog" hidden>
+            <div class="filters">
+              <input type="search" id="query" placeholder="Search text, role or ID" aria-label="Search prompts">
+              <select id="group" aria-label="Prompt group"><option value="">All groups</option></select>
+            </div>
+            <div class="picker">
+              <select id="entry" aria-label="Manifest entry"></select>
+              <button id="previous" aria-label="Previous entry">←</button>
+              <button id="next-entry" aria-label="Next entry">→</button>
+            </div>
+            <div id="position" role="status"></div>
+            <article id="packet">
+              <pre tabindex="0" id="payload"></pre>
+              <a id="origin"></a>
+              <details><summary>Entry metadata and SHA-256</summary><pre tabindex="0" id="metadata"></pre></details>
+            </article>
+            <details><summary>Context assembly and model settings</summary><pre tabindex="0" id="assembly"></pre></details>
+            <details><summary>Tool registry and 29 schemas</summary><pre tabindex="0" id="schemas"></pre></details>
+          </div>
+          <p id="load-status">Open the JSON file for the full manifest.</p>
+        </div>
+      </section>
+      <section id="vision" class="chapter">
+        <div class="wrap">
+          <div class="label">Long-term vision</div>
+          <h2>What lasts after<br />the agent leaves?</h2>
+          <p class="lead">
+            A dispatcher inherits a schedule. A developer inherits a codebase. A founder inherits promises
+            to customers. Worlds aims to test which systems leave people better equipped to keep those
+            promises.
+          </p>
+          <p class="lead">
+            Over repeated years, the goal is to see agents discover new work, build tools people keep using
+            and adapt when conditions change. Engineers can use that evidence to decide where to delegate
+            and where a human still needs to step in.
+          </p>
+          <a class="pill white" href="#overview"
+            >Return to the world <svg class="up"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="https://kurult.ai"
+          ><img alt="" width="44" height="44" src="mark.svg" />Kurultai</a
+        ><a href="#prompts">Prompt manifest</a><a href="gen7.html"
+          >Gen 7 report <svg><use href="#up-right" /></svg></a
+        ><a href="results.csv" download
+          >Gen 7 CSV <svg class="down"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="workspace" aria-labelledby="room-name"></dialog>
+    <dialog id="explorer" aria-labelledby="case-name"></dialog>
+  </body>
+</html>
