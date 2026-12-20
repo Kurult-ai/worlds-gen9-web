@@ -169,3 +169,22 @@ test('benchmark inputs retain exact UTF-8 digests and a full synthetic month', a
       Array.from({length:30}, (_,i) => i+1))
   }
 })
+import { explain } from '../src/guide.js'
+
+test('every manifest entry has a reading guide distinct from the exact input', async () => {
+  const { prompts } = JSON.parse(await readFile('dist/prompts.json', 'utf8'))
+  for (const p of prompts) {
+    const guide = explain(p)
+    assert.ok(guide.task.length > 35 && guide.label, p.id)
+    assert.notEqual(guide.task, p.content)
+    assert.doesNotMatch(JSON.stringify(guide), /undefined|NaN/)
+    if (p.group === 'Daily packets') {
+      const d = JSON.parse(p.content)
+      assert.ok(guide.contract.includes(d.option))
+      assert.ok(guide.label.endsWith('Day ' + d.day))
+      assert.ok(guide.context.includes((d.cash / 100).toLocaleString('en-US', {style:'currency',currency:'USD'})))
+    }
+  }
+  assert.match(explain(prompts[1]).context, /\$42 above/)
+  assert.match(explain(prompts[148]).task, /Block the retry/)
+})

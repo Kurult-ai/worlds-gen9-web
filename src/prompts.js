@@ -1,3 +1,4 @@
+import { explain } from './guide.js'
 const get = id => document.getElementById(id)
 const revision = '553a99e7312cd06bd8a5eda5e1bf7e9671b87eef'
 const pretty = data => JSON.stringify(data, null, 2)
@@ -11,6 +12,7 @@ async function loadManifest() {
   const group = get('group'), query = get('query'), entry = get('entry')
   const previous = get('previous'), next = get('next-entry')
   for (const name of new Set(prompts.map(p => p.group))) group.add(new Option(name, name))
+  const guides = new Map(prompts.map(p => [p.id, explain(p)]))
   let matches
   function render() {
     const index = entry.selectedIndex
@@ -23,6 +25,11 @@ async function loadManifest() {
     }
     const { content, ...meta } = matches[index]
     get('position').textContent = [index + 1 + ' of ' + matches.length, meta.group, meta.role].join(' · ')
+    const guide = guides.get(meta.id)
+    get('guide-label').textContent = guide.label
+    get('task').textContent = guide.task
+    get('situation').textContent = guide.context || ''
+    get('contract').textContent = guide.contract || ''
     get('payload').textContent = content
     get('metadata').textContent = pretty(meta)
     const link = get('origin')
@@ -33,7 +40,7 @@ async function loadManifest() {
   function filter() {
     const text = query.value.trim().toLowerCase()
     matches = prompts.filter(p => (!group.value || group.value === p.group) &&
-      (p.content.toLowerCase().includes(text) || JSON.stringify(p).toLowerCase().includes(text)))
+      (p.content.toLowerCase().includes(text) || JSON.stringify([p, guides.get(p.id)]).toLowerCase().includes(text)))
     entry.replaceChildren(...matches.map(p => new Option(p.id + ' · ' + p.title, p.id)))
     render()
   }

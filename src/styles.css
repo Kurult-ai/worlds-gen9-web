@@ -2417,3 +2417,36 @@ code {
   .picker { gap: 6px; flex-wrap: wrap }
   #catalog #entry { flex-basis: 100% }
 }
+.reading {
+  padding: clamp(18px, 3vw, 32px);
+  margin: 18px 0 26px;
+  background: #101011;
+  border-radius: 16px;
+}
+.reading h3 {
+  color: var(--amber);
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.reading p:not(:empty) {
+  margin-top: 14px;
+  max-width: 74ch;
+  color: #cdcdce;
+  overflow-wrap: anywhere;
+}
+.reading #task {
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.32;
+  letter-spacing: -.025em;
+  color: var(--fg);
+  max-width: 56ch;
+}
+.reading #contract:not(:empty) {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 16px;
+}
+#packet details { margin-top: 0 }
+#origin { display: inline-block; max-width: 100%; margin-bottom: 20px }

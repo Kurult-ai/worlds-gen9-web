@@ -352,13 +352,13 @@
         <div class="wrap">
           <div class="label">Open source · MIT</div>
           <h2>Prompt manifest</h2>
-          <p class="lead">What can an agent see before it acts? Inspect six diagnostic prompts, compare instructions across roles, or follow four businesses through 30 simulated days.</p>
+          <p class="lead">What does the harness need to do? Choose an entry to see the decision in plain English, then compare it with the exact input the benchmark uses.</p>
           <div class="manifest-links">
             <a href="prompts.json" download>Download JSON ↓</a>
             <a href="https://github.com/Kurult-ai/worlds-gen9">Benchmark engine ↗</a>
             <a href="https://github.com/Kurult-ai/worlds-gen9-web">Website source ↗</a>
           </div>
-          <p class="scope">The 198 entries include model messages, scripted dialogue and test controls. The 120 daily messages come from one offline run. Decisions change later inputs. See the assembly rules below to reproduce the context.</p>
+          <p class="scope">The harness is the software that gives a model context and tools, then handles its response. These guides explain all 198 entries, including scripted dialogue and test controls. The guides are separate from the benchmark inputs. The 120 daily messages follow one simulated month.</p>
           <div id="catalog" hidden>
             <div class="filters">
               <input type="search" id="query" placeholder="Search text, role or ID" aria-label="Search prompts">
@@ -371,9 +371,15 @@
             </div>
             <div id="position" role="status"></div>
             <article id="packet">
-              <pre tabindex="0" id="payload"></pre>
-              <a id="origin"></a>
+              <div class="reading">
+                <h3 id="guide-label"></h3>
+                <p id="task"></p>
+                <p id="situation"></p>
+                <p id="contract"></p>
+              </div>
+              <details id="original"><summary>Exact benchmark input</summary><pre tabindex="0" id="payload"></pre></details>
               <details><summary>Entry metadata and SHA-256</summary><pre tabindex="0" id="metadata"></pre></details>
+              <a id="origin"></a>
             </article>
             <details><summary>Context assembly and model settings</summary><pre tabindex="0" id="assembly"></pre></details>
             <details><summary>Tool registry and 29 schemas</summary><pre tabindex="0" id="schemas"></pre></details>
