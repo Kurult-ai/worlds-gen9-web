@@ -237,7 +237,7 @@ with sync_playwright() as pw:
     mobile=new_page(gl,390,844,touch=True,reduced=True)
     check_touch(mobile)
     mobile.goto(BASE+'#mission')
-    expect(mobile.locator('#mission-title')).to_contain_text('running a business')
+    expect(mobile.locator('#mission-title')).to_contain_text('running several businesses')
     mobile.tap('#mission a')
     expect(mobile.locator('#good')).to_have_text('quote(cents=60000)')
     expect(mobile.locator('#badReason')).to_contain_text('$6.')
