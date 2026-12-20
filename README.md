@@ -2,6 +2,10 @@
 
 A static introduction to the benchmark for AI engineers. Follow the four businesses through miniature Raleigh, inspect what a decision required, and compare its consequences. The site explains offline examples and study design. No live model is called, no competitive score is shown, and no private journals are needed.
 
+## Heat wave decision
+
+The [mission example](https://worlds.kurult.ai/#heat-wave) varies the initial RelayWorks queue and the decision to outsource. [The calculation](src/cascade.js) applies the [runner’s outsourcing rule](https://github.com/Kurult-ai/worlds-gen9/blob/553a99e7312cd06bd8a5eda5e1bf7e9671b87eef/app/generation9/runner.py) before [dispatch and overtime](https://github.com/Kurult-ai/worlds-gen9/blob/553a99e7312cd06bd8a5eda5e1bf7e9671b87eef/app/generation9/continuation.py). The fixed day has two paying callers, two pending repairs plus one incident, three available technicians and parts, sufficient funds, an approved repair, an active license and no outage. The displayed backlog is measured before new work and internal staffing. The exercise compares dispatch and founder availability, with no forecast of sign-ups or overall profitability.
+
 ## Local preview
 
 Use a current Node.js release with npm. From this directory, run

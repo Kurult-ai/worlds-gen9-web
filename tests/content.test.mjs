@@ -215,3 +215,18 @@ test('all entries have contrasting examples with separate evaluation explanation
   assert.match(comparison(prompts[137]).rule, /overhead/)
   assert.match(comparison(prompts[186]).rule, /no automatic grade/)
 })
+
+import { heatDay } from '../src/cascade.js'
+
+test('RelayWorks support decisions affect dispatch before staffing and overtime', () => {
+  for (let minutes = 60; minutes <= 120; minutes += 5) {
+    const keep = heatDay(minutes, false)
+    const pay = heatDay(minutes, true)
+    assert.equal(keep.fee, 0)
+    assert.equal(keep.debt, minutes)
+    assert.equal(keep.answered, minutes < 90 ? 3 : 1)
+    assert.equal(keep.free, minutes < 90 ? 30 : 0)
+    assert.deepEqual(pay, {fee:minutes * 0.8, debt:0, answered:3, repair:true, open:2, overtime:60, free:30})
+    assert.equal(keep.free + keep.overtime, 90)
+  }
+})

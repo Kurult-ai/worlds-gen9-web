@@ -1,3 +1,4 @@
+import { initCascade } from './cascade.js'
 import './prompts.js'
 import './design.js'
 import './styles.css'
@@ -6,6 +7,7 @@ import { places, cases, modes } from './data.js'
 const $ = (s, root = document) => root.querySelector(s)
 const $$ = (s, root = document) => [...root.querySelectorAll(s)]
 const icon = (name, cls = '') => `<svg aria-hidden="true" class="${cls}"><use href="#${name}"/></svg>`
+initCascade($('#heat-wave'))
 const city = $('#city')
 const keys = Object.keys(places)
 const pins = $$('.spot', city)

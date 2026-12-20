@@ -2509,3 +2509,116 @@ code {
   margin-bottom: 18px;
   color: #eee;
 }
+
+#heat-wave {
+  --signal: var(--amber);
+  margin: 42px 0;
+  padding: clamp(22px, 3vw, 42px);
+  background: linear-gradient(145deg, #241e19, #151515 60%);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  font-variant-numeric: tabular-nums;
+}
+#heat-wave[data-dispatch="automatic"] { --signal: #9bdec1 }
+#heat-wave h3 { margin: 14px 0 }
+#heat-wave p { max-width: 76ch; color: #c6c4c2 }
+.heat-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 7%;
+  margin-top: 28px;
+  font-size: 16px;
+  font-weight: 550;
+}
+.heat-controls label { display: flex; justify-content: space-between; gap: 8px }
+.heat-controls output { color: var(--amber); white-space: nowrap }
+#backlog {
+  width: 100%;
+  margin: 0;
+  height: 36px;
+  cursor: pointer;
+  accent-color: var(--amber);
+}
+.heat-controls [role="group"] {
+  background: #090909;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+}
+.heat-controls button { border-radius: 24px; min-height: 46px; padding: 6px; color: #c9c6c4 }
+.heat-controls button:hover { background: #282725 }
+.heat-controls button[aria-pressed="true"] { background: #fff2e2; color: #151515 }
+#heat-wave [role="status"] {
+  color: var(--signal);
+  font-weight: 520;
+  margin-top: 14px;
+  min-height: 3em;
+  max-width: 100%;
+}
+#heat-wave ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin-block: 24px 36px;
+}
+#heat-wave li { position: relative }
+#heat-wave li > div { padding-right: 16px }
+#heat-wave li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 52px;
+  right: 10px;
+  top: 21px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--signal), #ffffff36);
+}
+.flow-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff0b;
+  border: 1px solid var(--line);
+  color: var(--signal);
+}
+#heat-wave h4 { font-size: 16px; line-height: 1.25; margin: 16px 0 8px; min-height: 2.5em }
+#heat-wave strong {
+  display: block;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 550;
+  letter-spacing: -.045em;
+  line-height: 1.25;
+}
+#heat-wave strong + span { font-size: 15px; color: var(--signal) }
+#heat-wave li p { margin-top: 10px; font-size: 15px }
+#heat-wave summary { font-size: 17px }
+#heat-wave details p { font-size: 16px; padding-bottom: 18px }
+@media (max-width: 860px) {
+  .heat-controls { grid-template-columns: 1fr; gap: 10px }
+  #heat-wave ol { grid-template-columns: 1fr; margin-bottom: 0 }
+  #heat-wave li { display: grid; grid-template-columns: 42px 1fr; gap: 14px }
+  #heat-wave li > div { padding: 0 0 24px }
+  #heat-wave li:not(:last-child)::after {
+    left: 21px;
+    top: 48px;
+    bottom: 6px;
+    height: auto;
+    width: 1px;
+    background: linear-gradient(var(--signal), #ffffff36);
+  }
+  #heat-wave h4 { min-height: 0; margin: 0 0 4px }
+  #heat-wave li p { margin-top: 4px }
+  #heat-wave strong { display: inline; font-size: 23px; margin-right: 8px }
+  #heat-wave strong + span { display: inline-block; font-size: 14px }
+}
+@media (max-width: 480px) {
+  #heat-wave { margin-inline: -12px; padding: 18px; border-radius: 20px }
+  #heat-wave > p { font-size: 16px }
+  .heat-controls button { font-size: 14px; line-height: 1.25 }
+  #heat-wave [role="status"] { min-height: 6em }
+}
